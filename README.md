@@ -6,10 +6,27 @@
 
 **Turn research notes into a report a triager can check.**
 
-[![Version](https://img.shields.io/badge/version-1.0.0-c0392b?style=for-the-badge)](CHANGELOG.md)
-[![Claude Code](https://img.shields.io/badge/Claude%20Code-skill-d97757?style=for-the-badge)](https://docs.claude.com/en/docs/claude-code)
+[![Claude Code](https://img.shields.io/badge/Claude%20Code-skill-D97757?style=for-the-badge&logo=claude&logoColor=white)](https://docs.claude.com/en/docs/claude-code)
+[![Anthropic](https://img.shields.io/badge/Built%20for-Anthropic-191919?style=for-the-badge&logo=anthropic&logoColor=white)](https://www.anthropic.com)
+[![Version](https://img.shields.io/badge/version-1.0.0-c0392b?style=for-the-badge&logo=semver&logoColor=white)](CHANGELOG.md)
 [![License](https://img.shields.io/badge/license-proprietary-1f2933?style=for-the-badge)](LICENSE)
-[![Requirements](https://img.shields.io/badge/API%20key%20%7C%20MCP%20%7C%20scanner-not%20required-2e7d32?style=for-the-badge)](#requirements)
+
+[![HackerOne](https://img.shields.io/badge/HackerOne-reports-494649?style=flat-square&logo=hackerone&logoColor=white)](#the-report-form)
+[![Bugcrowd](https://img.shields.io/badge/Bugcrowd-reports-F26822?style=flat-square&logo=bugcrowd&logoColor=white)](#the-report-form)
+[![Intigriti](https://img.shields.io/badge/Intigriti-reports-161A36?style=flat-square&logo=intigriti&logoColor=white)](#the-report-form)
+[![OWASP](https://img.shields.io/badge/OWASP-aware-000000?style=flat-square&logo=owasp&logoColor=white)](#how-it-works)
+
+[![Markdown](https://img.shields.io/badge/Markdown-only-000000?style=flat-square&logo=markdown&logoColor=white)](#repository-layout)
+[![Mermaid](https://img.shields.io/badge/Diagrams-Mermaid-FF3670?style=flat-square&logo=mermaid&logoColor=white)](#how-it-works)
+[![JSON](https://img.shields.io/badge/Manifests-JSON-000000?style=flat-square&logo=json&logoColor=white)](plugins/expert-bounty/.claude-plugin/plugin.json)
+[![Git](https://img.shields.io/badge/Install-git%20clone-F05032?style=flat-square&logo=git&logoColor=white)](#installation)
+[![Bash](https://img.shields.io/badge/Shell-cp%20install-4EAA25?style=flat-square&logo=gnubash&logoColor=white)](#installation)
+
+[![Linux](https://img.shields.io/badge/Linux-supported-FCC624?style=flat-square&logo=linux&logoColor=black)](#requirements)
+[![macOS](https://img.shields.io/badge/macOS-supported-000000?style=flat-square&logo=apple&logoColor=white)](#requirements)
+[![Windows](https://img.shields.io/badge/Windows-supported-0078D6?style=flat-square)](#requirements)
+[![No API key](https://img.shields.io/badge/API%20key%20%7C%20MCP%20%7C%20scanner-not%20required-2e7d32?style=flat-square)](#requirements)
+[![GitHub](https://img.shields.io/badge/GitHub-Masriyan-181717?style=flat-square&logo=github&logoColor=white)](https://github.com/Masriyan/claude-code-expert-bounty)
 
 [Install](#installation) · [Quick start](#quick-start) · [How it works](#how-it-works) · [Docs](docs/README.md) · [License](#license)
 
