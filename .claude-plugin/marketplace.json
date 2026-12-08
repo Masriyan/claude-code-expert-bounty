@@ -1,0 +1,8 @@
+{
+  "name": "expert-bounty-marketplace",
+  "metadata": {"description": "Claude Code skills for reviewing bounty evidence and coordinating disclosure."},
+  "owner": {"name": "Riyan Pratama", "email": "riyan.pratama@security-life.org"},
+  "plugins": [
+    {"name": "expert-bounty", "source": "./plugins/expert-bounty", "description": "Review program scope, weigh existing evidence, and draft a disclosure."}
+  ]
+}
