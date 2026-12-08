@@ -1,0 +1,43 @@
+Expert Bounty Proprietary License
+
+Copyright (c) 2026 Riyan Pratama, sudo3rs (Masriyan). All rights reserved.
+Source: https://github.com/Masriyan/claude-code-expert-bounty
+
+This software, including the skill instructions, documentation, images and
+examples in this repository (the "Software"), is proprietary. It is not open
+source. Ownership remains with the copyright holder.
+
+1. Permitted use. You may download, install and run the Software with Claude
+   Code for your own personal or professional security research, including
+   paid bug bounty work. You may change your local copy for your own use.
+
+2. Attribution. Every use permitted by this license must credit the author.
+   Wherever you mention, present, publish or share material that uses or is
+   based on the Software, include this notice in a visible place:
+
+     Expert Bounty by sudo3rs (Masriyan)
+     https://github.com/Masriyan/claude-code-expert-bounty
+
+   Do not remove or alter this notice or the copyright line in any copy.
+
+3. Restrictions. Without prior written permission from the copyright holder,
+   you may not:
+   a. redistribute, publish, mirror or share copies of the Software, modified
+      or not, including in another plugin, marketplace or skill collection;
+   b. sell, rent, sublicense or offer the Software as part of a paid product
+      or hosted service;
+   c. present the Software, or work derived from it, as your own.
+
+4. Contributions. By submitting a contribution, you grant the copyright holder
+   a perpetual, worldwide, royalty-free and irrevocable right to use, modify,
+   relicense and distribute it as part of the Software.
+
+5. Termination. Any breach of this license ends your rights under it. You must
+   then stop using the Software and delete your copies.
+
+6. No warranty. The Software is provided "as is", without warranty of any
+   kind. The copyright holder is not liable for any claim, damage or other
+   liability arising from its use. You remain responsible for following each
+   program's scope and rules.
+
+For permission or licensing inquiries, contact riyan.pratama@security-life.org.

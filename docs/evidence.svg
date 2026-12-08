@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 180" role="img" aria-labelledby="title">
+  <title id="title">Reading a patch record: code change supported, deployment unknown</title>
+  <rect width="720" height="180" rx="12" fill="#142737"/>
+  <g font-family="sans-serif" fill="#f4f7fa">
+    <text x="30" y="38" font-size="17" fill="#8ee2c7">CASE NOTE  /  E04</text>
+    <text x="30" y="80" font-size="28">What does the patch diff prove?</text>
+    <path d="M30 99H690" stroke="#688395"/>
+    <text x="30" y="137" font-size="20">Code changed: supported</text>
+    <text x="365" y="137" font-size="20">Fix deployed: open</text>
+  </g>
+</svg>
