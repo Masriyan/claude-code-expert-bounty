@@ -2,7 +2,7 @@
 
 ## What to report
 
-Report security defects in this skill or its distribution, including unsafe handling of evidence, unexpected tool actions, or a discrepancy between the published package and its source. For findings about another product, use that product's official disclosure channel. This repository is not a bug bounty program and does not offer rewards.
+Report security defects in this skill or its distribution, including unsafe handling of evidence, action taken without a scope preflight block, escalation beyond the granted autonomy level, a state change left without cleanup, unexpected tool actions, or a discrepancy between the published package and its source. For findings about another product, use that product's official disclosure channel. This repository is not a bug bounty program and does not offer rewards.
 
 ## Private reporting
 
