@@ -1,39 +1,54 @@
 # Hypothesis register and decision rules
 
-Review supplied records only. A gate authorizes an editorial decision, never a target action. Do not create accounts, probe role boundaries, reproduce a vulnerability, or write new instructions to do so. Steps the researcher already wrote may be organized and redacted for a report.
+A gate authorizes an editorial decision; the level authorizes the action. Do not send a packet above the granted level, and do not advance a gate without its exit record. Steps the agent ran are recorded verbatim; steps the researcher supplied are preserved in their order and marked `researcher-run`.
 
-## Record one hypothesis per claimed security effect
+## One hypothesis per claimed security effect
 
 | Field | Record |
 |---|---|
-| ID and context | Stable ID, program, component, version, environment and role |
-| Hypothesis | One falsifiable sentence naming the expected control and alleged failure |
+| ID and context | Stable ID, program, component, version, environment, role |
+| Hypothesis | One falsifiable sentence naming the expected control and the alleged failure |
 | Alternatives | At least one plausible benign explanation, or why none fits |
-| Evidence and counterevidence | Artifact IDs, provenance, dates and whether observations are independent |
-| Decision criteria | What record would support the hypothesis, what would refute it, and which facts remain unknown |
-| Disposition | Finding status, gate decision, rationale, next owner and reopen condition |
+| Primitive | The isolated variable, the control run, and the result of each |
+| Evidence and counterevidence | Artifact IDs, provenance, `agent-run`/`researcher-run`, dates, independence |
+| Decision criteria | What supports, what refutes, which facts remain unknown |
+| Exploit state | `none` / `primed` / `poc` / `reproduced` / `weaponized` / `blocked` |
+| Disposition | Status, gate, decision, rationale, next owner, reopen condition |
 
-Use `O-01` for observations, `H-01` for hypotheses, and `E-01` for artifacts. A narrowed claim gets a suffix, such as `H-01a`, and links to the original. Never reuse an ID within a case.
+Use `O-` for observations, `H-` for hypotheses, `E-` for artifacts. A narrowed claim gets a suffix (`H-01a`) and links back. Never reuse an ID in a case.
 
-Keep previous decisions in a dated log. Reassess only when a new record, corrected interpretation or changed context can affect the decision. Do not silently rename a refuted claim into a confirmed one.
+Keep every decision in a dated log with `gate | decision | artifact IDs | reason | next owner`. Reassess only on a new record, a corrected interpretation or a changed context. Do not silently rename a refuted claim into a confirmed one.
 
-## Where the log lives
+## The log lives outside the skill
 
-The skill keeps no memory between sessions. At the end of each review, return the register and decision log as one Markdown block the researcher can save. At the start of a later session, ask for that block and treat it as the prior record. If the researcher requests a local file, write it to `cases/<program>/log.md` and append to it rather than rewriting earlier entries. Without a prior log, do not claim that a case is stalled or unchanged.
+At the end of a review, return the register, the decision log and the artifact manifest as one Markdown block. At the start of a later session, ask for that block and treat it as prior record. On request write to `cases/<program>/log.md` and append; never rewrite earlier entries. Without a prior log, do not claim a case is stalled or unchanged.
 
-## Classify the hypothesis, not the case
+## Classify the hypothesis
 
 | Status | Threshold | Handling |
 |---|---|---|
-| Confirmed | Existing technical evidence shows a control failure and supports a specific security impact. It documents repeatability in comparable conditions, or cites a code path at the affected revision that fails for every input reaching it. Material alternatives have been addressed. | Draft only the supported claim and route to human review. |
-| Suspected | A concrete observation supports a potential failure, but impact, repeatability or another material fact remains open. | Hold or refine. Name one missing record and who can supply it. |
-| Informational | A technical observation is supported, but no specific security impact is established and no active failure hypothesis is supported by the record. | Retain as context. Do not describe it as a verified vulnerability. |
-| False Positive | Context-matched counterevidence refutes the specific hypothesis, such as a documented design expectation paired with evidence that the relevant control held. | Close that hypothesis. Preserve the refuting record and what would reopen it. |
+| Confirmed | Evidence shows the control failure, supports a specific impact, and either reproduces in comparable conditions or cites a code path at the affected revision that fails for every reaching input. Alternatives addressed, cleanup proven. | Draft the supported claim only; route to human review. |
+| Suspected | A concrete observation supports a potential failure but primitive, impact or repeatability is open. | Hold or refine; name one missing record and its owner. |
+| Informational | The observation is supported, no impact established, no active hypothesis. | Keep as context. Not a verified vulnerability. |
+| False Positive | Context-matched counterevidence refutes the hypothesis, such as a documented expectation plus evidence the control held. | Close, keep the refutation and the reopen condition. |
 
-No evidence is not counterevidence. An inconclusive result, incompatible version, scope exclusion, duplicate, or expired review budget is not a False Positive. Keep scope and eligibility separate from technical status. Two copies of the same event do not establish repeatability.
+No evidence is not counterevidence. Inconclusive results, version mismatch, scope exclusion, duplicate or an expired budget are not False Positives. Keep eligibility apart from technical status. Two copies of one event are not repeatability.
+
+## Exploit state
+
+| State | Meaning | Next |
+|---|---|---|
+| none | No artifact | Build a primitive |
+| primed | Variable isolated, control run pending or failing | Discriminate |
+| poc | Deterministic artifact with asserted effect | Reproduce three times |
+| reproduced | Three clean seeded runs | Climb one rung |
+| weaponized | Highest supported rung reached and cleanup proven | Report gate |
+| blocked | A stop condition fired | Record it; do not retry unchanged |
+
+State moves only on an artifact. A successful command is not a state change by itself.
 
 ## Choose the next decision
 
-Record `gate | decision | artifact IDs | reason | next owner`. Use **Advance** when the gate's evidence requirement is met, **Hold** when a named fact is missing, **Refine** when a narrower claim is warranted, and **Close** when scope excludes the case or the present review is finished. An unchanged record with the same blocker stays on hold. Do not loop or advance because a command finished, a tool reported success, or a document was produced.
+Use **Advance** when the gate's exit record exists, **Hold** when a named fact is missing, **Refine** when a narrower claim is warranted, **Close** when scope excludes the case or the review is finished. An unchanged record with the same blocker stays on hold. Do not advance because a tool reported success or a file was produced.
 
-Example: A supplied record shows an authentication requirement. It does not establish a role failure. If the expected permissions are missing, hold the boundary claim and ask the owner for the existing role policy. An expired invitation still visible supports an Informational listing observation. If there is concrete evidence suggesting access, track that separately as Suspected until the record supports repeatability and impact or refutes the claim.
+Example: an expired invitation still visible is Informational. An authentication requirement alone does not prove a role failure - hold the boundary claim and request the role policy. If a paired read shows a foreign object resolving, open a separate Suspected hypothesis with its own primitive; do not upgrade the invitation claim.

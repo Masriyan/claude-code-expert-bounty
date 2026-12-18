@@ -5,7 +5,9 @@ Start with [installation and the decision chart](../README.md). The files below 
 | I want to | Read |
 |---|---|
 | Inspect what Claude loads | [SKILL.md](../plugins/expert-bounty/skills/bountyexpert/SKILL.md) |
-| Understand the ten evidence gates | [Phase guide](../plugins/expert-bounty/skills/bountyexpert/phases.md) |
+| Understand the twelve decision gates | [Phase guide](../plugins/expert-bounty/skills/bountyexpert/phases.md) |
+| Learn the autonomy levels, budget and stop conditions | [Autonomy contract](../plugins/expert-bounty/skills/bountyexpert/autonomy.md) |
+| Build a minimal PoC by vulnerability class | [Exploit playbook](../plugins/expert-bounty/skills/bountyexpert/exploit.md) |
 | Classify a hypothesis or close a false positive | [Triage rules](../plugins/expert-bounty/skills/bountyexpert/triage.md) |
 | See how a decision changes with new evidence | [Worked example](example-review.md) |
 | Structure a report for human review | [Report template](../plugins/expert-bounty/skills/bountyexpert/report.md) |

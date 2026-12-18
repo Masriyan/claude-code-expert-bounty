@@ -1,41 +1,45 @@
 # Field guide
 
-Each row gives the decision to make from existing records and the condition for finishing it. Operational testing steps are represented by review criteria rather than executable procedures.
+Each phase has a run procedure, a review criterion and an exit record. Run the procedure at the granted level from [the autonomy contract](autonomy.md); the exit record is what authorizes the next gate. Testing stops when a stop condition fires, not when the steps run out.
 
-| Phase | Review | Exit record |
-|---|---|---|
-| 0. Preparation | Record policy date, inclusions, exclusions, safe harbor, automation limits, sensitive-data rules, researcher identification requirements, and time budget. Keep histories separate. Record timestamps and a private reference to source IP if relevant. | One dated scope note per program, including unresolved terms. |
-| 1. Selection | In breadth mode, group supplied inventory by service identity, retaining aliases and existing status, title, and screenshot references. In depth mode, identify one product, revision, architecture notes, release history, and local environment version. | A bounded inventory or a versioned component brief, with a reason for the choice. |
-| 2. Surface map | From web routes, API contracts, role descriptions, mobile manifests, or device documentation, draw component and protocol edges. Label caller, expected parameter type, parser, and tenant boundary. | One page showing who trusts which input. Mark undocumented edges unknown. |
-| 3. Code or traffic | Check whether user input reaches a sensitive sink without the expected control. Java and Kotlin: XML parsers with DTD or external entities enabled, object deserialization, command execution. JavaScript and TypeScript: user-controlled object keys without prototype guards, custom sandbox allowlists, dynamic code execution, signing secrets reused for other purposes. Python: templates built from user input, unsafe deserialization, shell execution. Go and HTTP layers: case-sensitive or duplicate header handling, SQL built with string formatting. PHP: deserialization and dynamic includes. C and C++: unbounded copies, unchecked integer sizes, object lifetimes in callbacks. If source is unavailable, compare existing redacted traces. | A cited control and counterevidence. A matched function name alone is insufficient. |
-| 4. Parser agreement | Compare documented handling of URL authority, headers, template data, internal metadata and routing paths across adjacent components. Note where a capture tool normalized the record. | Two cited interpretations or an explicit evidence gap. |
-| 5. Minimum evidence | Assess whether the smallest existing screenshot, log line or code excerpt supports the exact effect claimed. Check ownership of test data. Exclude secrets and third-party records. | One redacted reference with expected and observed behavior. |
-| 6. Impact | Separate the observed boundary failure from hypothetical consequences involving sessions, interpreters, service identity, or tenant isolation. Identify the control that should contain the effect. | An impact statement ending at the last supported consequence. |
-| 7. Confidence | Check for independent clean-session evidence, version match and confounders. Shared dependencies do not prove other installations are affected. | Confirmed assets listed separately from unknowns; severity rationale or score deferred. |
-| 8. Report | Lead with impact, cite the component and artifact, give the maintainer a concrete fix and expected regression result. | A reader can locate each material claim without the research diary. |
-| 9. Disclosure | Record the official channel, encryption requirement, triager questions, patch status, credit, advisory ID and agreed publication terms. Track payment separately if applicable. | Dated handoff and closure status. No assumed publication deadline. |
+| Phase | Run | Review | Exit record |
+|---|---|---|---|
+| 0. Preparation | Write the preflight block: policy date, inclusions, exclusions, safe harbor, automation limit, rate cap, data class, level, budget. Separate histories per program. | Does a dated clause cover this asset and edition without a conflicting exclusion? | One dated scope note per program, including unresolved terms. |
+| 1. Selection | Breadth: group supplied inventory by service identity, keep aliases and status, dedupe hosts to one codebase. Depth: pull one product, revision, architecture notes, release history, local version. | Is the inventory bounded, or the component versioned with a reason for the choice? | A bounded inventory or a versioned component brief. |
+| 2. Surface map | From routes, API contracts, role descriptions, manifests or device docs, draw component and protocol edges; label caller, parameter type, parser, tenant boundary. | Does each edge name who trusts which input? | One page of trust edges; undocumented edges marked unknown. |
+| 3. Code or traffic | Trace user input to a sensitive sink and record the control present or absent. Java/Kotlin: DTD-enabled XML, deserialization, exec. JS/TS: unguarded object keys, sandbox allowlists, dynamic eval, reused signing secrets. Python: string templates, unsafe deserialization, shell. Go/HTTP: header case and duplication, SQL string building. PHP: deserialization, dynamic include. C/C++: unbounded copy, integer width, callback lifetime. Without source, diff redacted traces. | Is there a cited control plus counterevidence, not a matched function name? | A cited control and counterevidence, or an explicit evidence gap. |
+| 4. Parser agreement | Send one request the adjacent components read differently: authority, duplicate header, template data, internal metadata, path normalization. Re-send raw if a capture tool normalized it. | Do two cited interpretations exist, or is the gap explicit? | Two cited interpretations or a named gap. |
+| 5. Minimum evidence | Build the smallest deterministic artifact from [the playbook](exploit.md): primitive, control run, asserted effect. Check data ownership; exclude secrets and third-party records. | Does the artifact show the exact effect claimed, and does the control run fail? | One redacted artifact with expected and observed behavior, harness and seed. |
+| 6. Impact | Climb the impact ladder one rung at a time; separate the observed crossing from hypothetical consequences. Name the control that should have contained it. | Does the evidence support this rung and no higher? | An impact statement ending at the last supported rung. |
+| 7. Confidence | Re-run three times with the same seed from a clean session; match versions; list confounders. Shared dependencies do not prove other installations are affected. | Are runs independent, versions matched, confounders named? | Confirmed assets listed apart from unknowns. |
+| 8. Report | Lead with impact, cite component and artifact, give a concrete fix and the regression assertion. | Can a reader locate every material claim without the diary? | A draft routed to human review. |
+| 9. Disclosure | Record channel, encryption requirement, triager questions, patch status, credit, advisory ID, publication terms; track payment separately. | Does a human decision back the stated milestone? | Dated handoff and closure status. No assumed deadline. |
 
 ## Decision gates
 
-Apply these to the supplied record, not to a sequence of tool calls. Jump to a relevant gate if its prerequisites already have evidence. If a prerequisite changes, revisit only the decisions that depended on it.
+Apply to the record, not to a sequence of calls. Jump to a gate whose prerequisites already have evidence. If a prerequisite changes, revisit only what depended on it.
 
 | Gate | Advance only when | Otherwise |
 |---|---|---|
-| 0. Scope | A dated policy clause covers the asset and edition without a conflicting exclusion. | Hold on ambiguity; close the scope review on explicit exclusion. |
-| 1. Selection | Supplied records identify a bounded inventory or a versioned component. | Hold for the missing identity or refine to the part with reliable attribution. |
-| 2. Boundaries | A cited record identifies the boundary and expected access or data flow. | Hold for the existing role policy or contract; authentication alone does not imply a flaw. |
-| 3. Hypothesis | A discrete observation, expected control and plausible alternative are recorded. | Keep a supported observation Informational if it does not support a failure hypothesis. |
-| 4. Interpretation | The record supports the claimed difference, or shows parser behavior is immaterial to the hypothesis. | Hold for context; refine if normalization or differing versions weaken the claim. |
-| 5. Evidence | Redacted, attributable evidence documents the alleged control failure. | Hold a concrete but inconclusive hypothesis; close as False Positive only on matching refutation. |
-| 6. Impact | The evidence supports a specific security consequence in the claimed context. | Narrow the impact or hold. Do not infer downstream effects. |
-| 7. Repeatability | Independent records support the same failure in comparable conditions, or a cited code path at a named revision makes the failure deterministic for every input that reaches it. | Hold the Confirmed label if the event is isolated, the second record is a copy, or the code citation does not match the affected version. |
-| 8. Report | The hypothesis is Confirmed, citations and redactions are complete, and scope still applies. | Hold the vulnerability report or share an explicitly labeled internal triage note. Send drafts to a human reviewer only. |
-| 9. Follow-up | Human decisions and the relevant patch, deployment, or disclosure records support the stated milestone. | Keep the specific milestone open. Human owners handle submission and publication. |
+| 0. Scope | A dated clause covers the asset and edition without a conflicting exclusion, and the preflight block is written. | Hold; close on explicit exclusion. |
+| 1. Selection | Records identify a bounded inventory or a versioned component. | Hold for identity; refine to the attributable part. |
+| 2. Boundaries | A cited record identifies the boundary and expected flow. | Hold for the role policy or contract. Authentication alone is not a flaw. |
+| 3. Hypothesis | A discrete observation, the expected control and a plausible benign alternative are recorded. | Keep a supported observation Informational. |
+| 3.5 Primitive | One variable is isolated and a control run contradicts the benign alternative. | Hold; refine the payload or the parameter. |
+| 4. Interpretation | The record supports the difference, or shows parser behavior is immaterial. | Hold for context; refine if normalization or version weakens it. |
+| 5. Evidence | Redacted, attributable, seeded evidence documents the control failure and its control run. | Hold as Suspected; close False Positive only on matching refutation. |
+| 5.5 Reproduced | Three clean seeded runs give the same result, or a code path at the affected revision fails for every reaching input. | Keep as PoC-level Suspected. One run is not reproduction. |
+| 6. Impact | Evidence supports one specific consequence in the claimed context. | Narrow the impact or hold. Do not infer downstream. |
+| 7. Repeatability | Independent records match in comparable conditions, and cleanup is proven. | Hold Confirmed. Copies are not independence. |
+| 8. Report | Status is Confirmed, citations and redactions complete, scope still applies. | Hold the report; send an internal triage note instead. |
+| 9. Follow-up | Human decisions plus patch, deployment or disclosure records back the milestone. | Keep that milestone open. |
 
 ## Work modes
 
-Choose a mode before reviewing evidence. Use breadth mode for a supplied asset list: deduplicate noisy inventory records and treat one service on many hosts as one codebase. Use depth mode for a single versioned component: follow one control through it.
+Choose before touching evidence. Breadth for a supplied asset list: dedupe noisy inventory, treat one service on many hosts as one codebase, cap depth at A1 per host until one is selected. Depth for a single versioned component: follow one control end to end, all the way to A4 if the budget holds. Never run breadth at A3 across many hosts.
 
 ## Case status checklist
 
-When the researcher asks for a status summary or ends a session, record: scope, workspace, identity requirement, mode, boundary map, code or trace citation, parser comparison, minimum evidence, impact limit, independent confirmation status, report status, patch owner and publication agreement. Mark missing items open rather than complete.
+Record on request or at session end: scope, preflight block, workspace, identity, mode, level granted and current, budget remaining, boundary map, sink trace, parser comparison, primitive, PoC harness and seed, evidence set, impact rung, repeatability count, cleanup status, report status, patch owner, publication agreement. Mark missing items open, never complete.
+
+Return the register, decision log and artifact manifest as one Markdown block the researcher can save.
