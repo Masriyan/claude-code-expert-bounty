@@ -1,8 +1,8 @@
 {
   "name": "expert-bounty-marketplace",
-  "metadata": {"description": "Claude Code skills for reviewing bounty evidence and coordinating disclosure."},
+  "metadata": {"description": "Claude Code skill that runs a bug bounty case end to end, from scope preflight to a report."},
   "owner": {"name": "Riyan Pratama", "email": "riyan.pratama@security-life.org"},
   "plugins": [
-    {"name": "expert-bounty", "source": "./plugins/expert-bounty", "description": "Review program scope, weigh existing evidence, and draft a disclosure."}
+    {"name": "expert-bounty", "source": "./plugins/expert-bounty", "description": "Scope preflight, autonomous validation, exploit development, cleanup and disclosure drafting."}
   ]
 }
